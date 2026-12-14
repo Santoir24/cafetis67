@@ -11,8 +11,5 @@ Route::get('/pppp', function () {
     return view('master');
 });
 
-Route::get('/ppppp/{id}', [ProductoController::class, 'editar'])
-    ->name('editar');
-
-Route::put('/actualizar/{id}', [ProductoController::class, 'actualizar'])
-    ->name('actualizar');
+Route::get('/ordenarProductos', 
+    [ProductoController::class, 'getProductos']);
