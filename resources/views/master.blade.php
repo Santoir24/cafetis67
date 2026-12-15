@@ -17,20 +17,12 @@
     </nav>
 
 <div class="container mt-4">
-    @yield('titulo') 
+    @yield('titulo')
      <h1>Cafetis67</h1>
      <h3>La mejor cafeteria en todo el 5AMP.</h3>
     @yield('contenido')
      <!-- Menú -->
     
-          </div>
-        </div>
-      </div>
-    </section>
-</form>
-
-
-
 </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"

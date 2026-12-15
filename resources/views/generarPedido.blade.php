@@ -4,7 +4,7 @@
     <title>Generar Pedido</title>
 @stop
 
-@sectiom('titulo')
+@section('titulo')
     <div class="row">
     <h1 class="col-8">Pedido</h1>
     <a href="{{ url('/ordenarProductos') }}" 
@@ -30,7 +30,7 @@
             </thead>
             <tbody>
                 @php
-                @suma=0;
+                $suma=0;
                 @endphp
                 @foreach ($ordenado as $ordenados)
         <tr>
@@ -43,8 +43,11 @@
             <td>{{ $ordenados->cantidad }}</td>
              <td>{{ $ordenados -> precio * $ordenados -> cantidad }}</td>
             <td>
-                <a href="" class="btn btn-primary btn-sm">+</a>
-                <a href="" class="btn btn-secondary btn-sm">-</a>
+
+                <a href="{{ url('/ordenadoMas') }}/{{ $ordenados -> id }}" 
+                class="btn btn-primary btn-sm">+</a>
+                <a href="{{ url('/ordenadoMenos') }}/{{ $ordenados -> id }}" 
+                class="btn btn-secondary btn-sm">-</a>
             </td>
         </tr>
         @php
@@ -70,7 +73,7 @@
    <div class="row mb-2">
        <label for="" class="col-2">Fecha</label>
        <input type="datetime" class="col-4" name="fecha"
-       value="<?php $currentDateTime = new DateTime('now');
+       value="<?php $currentDateTime = new DateTime('now', new DateTimeZone('America/Mazatlan'));
                echo $currentDateTime->format('Y-m-d H:i:s');?>" >
         <input type="submit"
         class="btn btn-primary col-3 ms-5"
